@@ -1,0 +1,112 @@
+unit clsDB;
+
+interface
+
+Uses
+  clsConexao, Data.DB, dxmdaset, Vcl.Forms, System.SysUtils, FireDAC.UI.Intf, FireDAC.VCLUI.Wait,
+  FireDAC.Stan.Async, FireDAC.Comp.ScriptCommands, FireDAC.Stan.Util, FireDAC.Comp.DataSet,
+  Datasnap.DBClient, FireDAC.Comp.Script, FireDAC.Stan.Intf, FireDAC.Comp.UI, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.DApt, FireDAC.Comp.Client, FireDAC.Stan.Def, FireDAC.Phys.IBWrapper,
+  FireDAC.Phys.SQLite, FireDAC.Phys, FireDAC.Phys.IBBase, Winapi.Windows, Winapi.Messages, MidasLib,
+  System.Variants, System.Classes, Vcl.DBCtrls, Vcl.Grids, Vcl.DBGrids, Vcl.StdCtrls, Vcl.Mask;
+
+type
+  TDB = Class
+
+  private
+    vQryGeral : TFDQuery;
+    V_Qry_Pesquisa : TFDQuery;
+    V_Qry_Inclusao : TFDQuery;
+    V_Qry_Update : TFDQuery;
+    V_Qry_Delete : TFDQuery;
+
+    V_Ds_Geral : TDataSource;
+    V_Ds_Pesquisa : TDataSource;
+    V_Ds_Inclusao : TDataSource;
+    V_Ds_Update : TDataSource;
+    V_Ds_Delete : TDataSource;
+
+    Conexao : TConexao;
+  public
+    Constructor Create(Conexao: TConexao);
+    Destructor Destruir;
+
+    property QryGeral : TFDQuery read vQryGeral write vQryGeral;
+    property Qry_Pesquisa : TFDQuery read V_Qry_Pesquisa write V_Qry_Pesquisa;
+    property Qry_Inclusao : TFDQuery read V_Qry_Inclusao write V_Qry_Inclusao;
+    property Qry_Update : TFDQuery read V_Qry_Update write V_Qry_Update;
+    property Qry_Delete : TFDQuery read V_Qry_Delete write V_Qry_Delete;
+
+    property Ds_Geral : TDataSource read V_Ds_Geral write V_Ds_Geral;
+    property Ds_Pesquisa : TDataSource read V_Ds_Pesquisa write V_Ds_Pesquisa;
+    property Ds_Inclusao : TDataSource read V_Ds_Inclusao write V_Ds_Inclusao;
+    property Ds_Update : TDataSource read V_Ds_Update write V_Ds_Update;
+    property Ds_Delete : TDataSource read V_Ds_Delete write V_Ds_Delete;
+  end;
+
+implementation
+
+{ TDB }
+
+constructor TDB.Create(Conexao: TConexao);
+begin
+  vQryGeral             := TFDQuery.Create(nil);
+  vQryGeral.Connection  := conexao.conexao;
+  vQryGeral.Transaction := conex
+  vQryGeral.FetchOptions.AutoFetchAll := afAll;
+  vQryGeral.FetchOptions.RowsetSize := 50;
+  V_Ds_Geral         := TDataSource.Create(nil);
+  V_Ds_Geral.DataSet := vQryGeral;
+
+  V_Qry_Pesquisa             := TFDQuery.Create(nil);
+  V_Qry_Pesquisa.Connection  := Conexao.Conexao;
+  V_Qry_Pesquisa.Transaction := Transacao;
+  V_Qry_Pesquisa.FetchOptions.AutoFetchAll := afAll;
+  V_Qry_Pesquisa.FetchOptions.RowsetSize := 50;
+  V_Ds_Pesquisa         := TDataSource.Create(nil);
+  V_Ds_Pesquisa.DataSet := V_Qry_Pesquisa;
+
+  V_Qry_Inclusao             := TFDQuery.Create(nil);
+  V_Qry_Inclusao.Connection  := Conexao.Conexao;
+  V_Qry_Inclusao.Transaction := Transacao;
+  V_Qry_Inclusao.FetchOptions.AutoFetchAll := afAll;
+  V_Qry_Inclusao.FetchOptions.RowsetSize := 50;
+  V_Ds_Inclusao         := TDataSource.Create(nil);
+  V_Ds_Inclusao.DataSet := V_Qry_Inclusao;
+
+  V_Qry_Update             := TFDQuery.Create(nil);
+  V_Qry_Update.Connection  := Conexao.Conexao;
+  V_Qry_Update.Transaction := Transacao;
+  V_Qry_Update.FetchOptions.AutoFetchAll := afAll;
+  V_Qry_Update.FetchOptions.RowsetSize := 50;
+  V_Ds_Update         := TDataSource.Create(nil);
+  V_Ds_Update.DataSet := V_Qry_Update;
+
+  V_Qry_Delete             := TFDQuery.Create(nil);
+  V_Qry_Delete.Connection  := Conexao.Conexao;
+  V_Qry_Delete.Transaction := Transacao;
+  V_Qry_Delete.FetchOptions.AutoFetchAll := afAll;
+  V_Qry_Delete.FetchOptions.RowsetSize := 50;
+  V_Ds_Delete          := TDataSource.Create(nil);
+  V_Ds_Delete.DataSet  := V_Qry_Delete;
+end;
+
+destructor TDB.Destruir;
+begin
+  FreeAndNil(V_Qry_Geral);
+  FreeAndNil(V_Qry_Pesquisa);
+  FreeAndNil(V_Qry_Inclusao);
+  FreeAndNil(V_Qry_Update);
+  FreeAndNil(V_Qry_Delete);
+
+  FreeAndNil(V_Ds_Geral);
+  FreeAndNil(V_Ds_Pesquisa);
+  FreeAndNil(V_Ds_Inclusao);
+  FreeAndNil(V_Ds_Update);
+  FreeAndNil(V_Ds_Delete);
+
+  inherited Destroy;
+end;
+
+end.

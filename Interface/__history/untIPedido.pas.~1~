@@ -1,0 +1,25 @@
+unit untIPedido;
+
+interface
+
+uses
+  clsPedido;
+
+type
+  IPedidoRepository = interface
+    ['{2D9EAA3A-FA2A-4A1D-A6A1-EEFA9B4E0011}']
+
+    procedure Adicionar(APedido: TPedido);
+    procedure Atualizar(APedido: TPedido);
+    procedure Excluir(AId: Integer; APedido: TPedido);
+    function Listar(APedido: TPedido): Boolean;
+
+    procedure AdicionarItem(APedido: TPedido);
+    procedure AtualizarItem(APedido: TPedido);
+    procedure ExcluirItem(AId: Integer; APedido: TPedido);
+    function ListarItem(AIdPedido: Integer; APedido: TPedido): Boolean;
+  end;
+
+implementation
+
+end.

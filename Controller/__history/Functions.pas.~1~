@@ -1,0 +1,22 @@
+unit Functions;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Error,
+  FireDAC.UI.Intf, FireDAC.Phys.Intf, FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.Phys,
+  Data.DB, Vcl.StdCtrls, Vcl.Mask, Vcl.DBCtrls, FireDAC.Comp.Client, Vcl.Buttons, Registry,
+  FireDAC.VCLUI.Wait, FireDAC.Comp.UI, Vcl.ComCtrls, Vcl.ExtCtrls, DateUtils, FireDAC.Comp.DataSet,
+  System.Generics.Collections, Datasnap.DBClient;
+
+  procedure fControlButtons(Op: Boolean; Frame: String = '');
+  function  fZerosLeft(Str: String; Tam: Word): String;
+  function  fIF(lCond: Boolean; vRet1,vRet2: Variant): Variant;
+  procedure habdescomp (componentes: array of TWinControl; status: array of Boolean);
+  function fCodDefault(Qry: TFDQuery; Chave, Tab: String; nInc: Integer; lZerosLeft: Boolean;
+                       Condicao: String = ''; Tabela: TDataSet = nil; Edit: TCustomEdit = nil): String;
+
+implementation
+
+end.

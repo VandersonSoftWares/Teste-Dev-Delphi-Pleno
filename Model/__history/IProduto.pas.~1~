@@ -1,0 +1,24 @@
+unit IProduto;
+
+interface
+
+uses
+  System.SysUtils, Functions, clsProduto, untIProduto;
+
+type
+  TProdutoRepository = class(TInterfacedObject, IProdutoRepository)
+  private
+
+  public
+    constructor Create;
+    destructor Destroy; override;
+
+    procedure Adicionar(AProduto: TProduto);
+    procedure Atualizar(AProduto: TProduto);
+    procedure Excluir(AId: Integer; AProduto: TProduto);
+    function Listar(AProduto: TProduto): Boolean;
+  end;
+
+implementation
+
+end.

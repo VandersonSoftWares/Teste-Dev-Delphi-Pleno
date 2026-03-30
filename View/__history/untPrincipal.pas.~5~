@@ -1,0 +1,59 @@
+unit untPrincipal;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Buttons, Functions, clsConexao, clsDB;
+
+type
+  TFrmPrincipal = class(TForm)
+    btnClientes: TBitBtn;
+    btnProdutos: TBitBtn;
+    btnPedidos: TBitBtn;
+    procedure FormCreate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    Conexao: TConexao;
+    { Public declarations }
+  end;
+
+var
+  FrmPrincipal: TFrmPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFrmPrincipal.FormCreate(Sender: TObject);
+var
+  Caminho,
+  Path: String;
+begin
+//    if (Trim(Path) = '')then
+//    begin
+//      Caminho := ExtractFiledir(paramstr(0));
+//      Banco   := Caminho + '\';
+//      Path    := Banco;
+//    end;
+
+    try
+      Conexao := TConexao.Create;
+//      Conexao.Conexao.Params.Database := Path + 'Contimatic.db'; VER PARA PEGAR O CAMINHO CERTINHO
+
+      Conexao.Conexao.Params.Database := 'D:\Pasta Documentos\Teste Contimatic\BD\Contimatic.db'; // TIRAR ESSE FIXO FOI FEITO PRA TESTE
+      Conexao.Conexao.Connected;
+      Conexao.Conexao.Open;
+    except
+      on E:Exception do
+      begin
+        Application.MessageBox(PWideChar('Erro de Conexão, Contate o Suporte' +#13+ E.Message),
+                                         ' Atenção, Contate o Suporte', MB_OK + MB_ICONHAND);
+
+        Application.Terminate;
+      end;
+    end;
+end;
+
+end.

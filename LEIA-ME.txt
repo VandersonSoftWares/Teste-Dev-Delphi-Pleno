@@ -1,0 +1,13 @@
+Esse é um teste que fiz para Dev Pleno (Delphi).
+Usei Delphi XE7
+Requisitos do teste:
+Banco de Dados SQLite3
+Orientado a Inteface e a Objeto.
+Usar Firedac como conexao
+Usar SQL, mesmo em inserções e atualizações.
+
+Estou postando pra talves ajudar algum iniciante
+em programação.
+Qualquer duvida, Sugestão ou outra coisa qualquer me mande um email.
+
+f.c.vanderson@gmail.com

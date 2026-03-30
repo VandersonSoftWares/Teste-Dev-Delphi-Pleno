@@ -1,0 +1,63 @@
+unit clsPedido;
+
+interface
+
+Uses
+  clsConexao, clsDB, Data.DB, dxmdaset, FireDAC.Comp.DataSet, Datasnap.DBClient,
+  FireDAC.Comp.UI, FireDAC.Comp.Client, FireDAC.Phys.SQLite, FireDAC.Phys.IBWrapper,
+  FireDAC.Phys, FireDAC.Phys.IBBase, Vcl.Forms, System.SysUtils, System.DateUtils, Winapi.Windows;
+
+Type
+  TPedido = Class(TDB)
+  private
+	  FCodigo: Integer;
+    FData: TDateTime;
+    FCodCliente: Integer;
+	  FValor: Double;
+    FNomeCliente: string;
+
+	  FCodigoItem: Integer;
+    FCodPedido: Integer;
+    FCodProduto: Integer;
+    FQuantidade: Integer;
+	  FValorProduto: Double;
+    FValorTotal: Double;
+    FNomeProduto: string;
+
+//	CODIGO INT NOT NULL PRIMARY KEY,
+//	DATA DATE,
+//	CODCLIENTE INT NOT NULL,
+//	VALOR DOUBLE,
+//	NOMECLENTE LEFT SOMENTE LEITURA NA CLASSE
+
+//	CODIGO INT NOT NULL PRIMARY KEY,
+//	CODIGOPEDIDO INT NOT NULL,
+//	CODIGOPRODUTO INT NOT NULL,
+//	QUANTIDADE INT,
+//	VALOR DOUBLE,
+//	VALORTOTAL DOUBLE,
+//	NOMEPRODUTO LEFT SOMENTE LEITURA NA CLASSE
+  public
+    Constructor Create(Conexao: Tconexao);
+    Destructor Destruir;
+
+    procedure CarregarPropriedades;
+
+    Property Codigo: integer Read FCodigo;
+    Property Data: TDateTime Read FData Write FData;
+    Property CodCliente: integer Read FCodCliente Write FCodCliente;
+    Property Valor: Double Read FValor Write FValor;
+    Property NomeCliente: string Read FNomeCliente;
+
+	  Property CodigoItem: Integer Read FCodigoItem;
+    Property CodPedido: Integer Read FCodPedido Write FCodPedido;
+    Property CodProduto: Integer Read FCodProduto Write FCodProduto;
+    Property Quantidade: Integer Read FQuantidade Write FQuantidade;
+	  Property ValorProduto: Double Read FValorProduto Write FValorProduto;
+    Property ValorTotal: Double Read FValorTotal Write FValorTotal;
+    Property NomeProduto: string Read FNomeProduto;
+  end;
+
+implementation
+
+end.

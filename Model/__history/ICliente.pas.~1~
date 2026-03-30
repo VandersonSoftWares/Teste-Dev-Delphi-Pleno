@@ -1,0 +1,25 @@
+unit ICliente;
+
+interface
+
+uses
+  clsCliente, untICliente;
+
+type
+  TClienteRepository = class(TInterfacedObject, IClienteRepository)
+  private
+
+  public
+    constructor Create;
+    destructor Destroy; override;
+
+    procedure Adicionar(ACliente: TCliente);
+    procedure Atualizar(ACliente: TCliente);
+    procedure Excluir(AId: string);
+    function GetById(AId: string): TCliente;
+    function Listar: Boolean;
+  end;
+
+implementation
+
+end.

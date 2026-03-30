@@ -1,0 +1,172 @@
+unit IPedido;
+
+interface
+
+uses
+  System.SysUtils, System.DateUtils, Functions, clsPedido, untIPedido;
+
+type
+  TPedidoRepository = class(TInterfacedObject, IPedidoRepository)
+  private
+
+  public
+    constructor Create;
+    destructor Destroy; override;
+
+    procedure Adicionar(APedido: TPedido);
+    procedure Atualizar(APedido: TPedido);
+    procedure Excluir(AId: Integer; APedido: TPedido);
+    function Listar(APedido: TPedido): Boolean;
+
+    procedure AdicionarItem(APedido: TPedido);
+    procedure AtualizarItem(APedido: TPedido);
+    procedure ExcluirItem(AId: Integer; APedido: TPedido);
+    function ListarItem(AIdPedido: Integer; APedido: TPedido): Boolean;
+  end;
+
+implementation
+
+{ TPedidoRepository }
+
+procedure TPedidoRepository.Adicionar(APedido: TPedido);
+begin
+  try
+    APedido.QryDml.Transaction.StartTransaction;
+
+    with APedido.QryDml do
+    begin
+      Close;
+      SQL.Clear;
+      SQL.Add('INSERT INTO PEDIDO ');
+      SQL.Add('(CODIGO, DATA, CODCLIENTE, VALOR) ');
+      SQL.Add('VALUES ');
+      SQL.Add('(:CODIGO, :DATA, :CODCLIENTE, :VALOR) ');
+
+      Params.ParamByName('CODIGO').AsInteger     := fCodDefault(APedido.QryCodigo, 'CODIGO', 'PEDIDO');
+      Params.ParamByName('DATA').AsDate          := APedido.Data;
+      Params.ParamByName('CODCLIENTE').AsInteger := APedido.CodCliente;
+      Params.ParamByName('VALOR').AsFloat        := APedido.Valor;
+
+      ExecSQL;
+      APedido.QryDml.Transaction.Commit;
+    end;
+  Except
+    APedido.QryDml.Transaction.RollBack;
+    Raise;
+  End;
+end;
+
+procedure TPedidoRepository.AdicionarItem(APedido: TPedido);
+begin
+  try
+    APedido.QryDml.Transaction.StartTransaction;
+
+    with APedido.QryDml do
+    begin
+      Close;
+      SQL.Clear;
+      SQL.Add('INSERT INTO ITEMPEDIDO ');
+      SQL.Add('(CODIGO, CODIGOPEDIDO, CODIGOPRODUTO, QUANTIDADE, VALOR, VALORTOTAL) ');
+      SQL.Add('VALUES ');
+      SQL.Add('(:CODIGO, :CODIGOPEDIDO, :CODIGOPRODUTO, :QUANTIDADE, :VALOR, :VALORTOTAL) ');
+
+      Params.ParamByName('CODIGO').AsInteger        := fCodDefault(APedido.QryCodigo, 'CODIGO', 'ITEMPEDIDO');
+      Params.ParamByName('CODIGOPEDIDO').AsInteger  := APedido.CodPedido;
+      Params.ParamByName('CODIGOPRODUTO').AsInteger := APedido.CodProduto;
+      Params.ParamByName('QUANTIDADE').AsInteger    := APedido.Quantidade;
+      Params.ParamByName('VALOR').AsFloat           := APedido.ValorProduto;
+      Params.ParamByName('VALORTOTAL').AsFloat      := APedido.ValorTotal;
+
+      ExecSQL;
+      APedido.QryDml.Transaction.Commit;
+    end;
+  Except
+    APedido.QryDml.Transaction.RollBack;
+    Raise;
+  End;
+end;
+
+procedure TPedidoRepository.Atualizar(APedido: TPedido);
+begin
+  try
+    APedido.QryDml.Transaction.StartTransaction;
+
+    with APedido.QryDml do
+    begin
+      Close;
+      SQL.Clear;
+      SQL.Add('UPDATE PEDIDO ');
+      SQL.Add('SET DATA= :DATA, CODCLIENTE=:CODCLIENTE ');
+      SQL.Add('WHERE CODIGO= :CODIGO ');
+
+      Params.ParamByName('CODIGO').AsInteger     := APedido.Codigo;
+      Params.ParamByName('CODCLIENTE').AsInteger := APedido.CodCliente;
+
+      ExecSQL;
+      APedido.QryDml.Transaction.Commit;
+    end;
+  Except
+    APedido.QryDml.Transaction.RollBack;
+    Raise;
+  End;
+end;
+
+procedure TPedidoRepository.AtualizarItem(APedido: TPedido);
+begin
+  try
+    APedido.QryDml.Transaction.StartTransaction;
+
+    with APedido.QryDml do
+    begin
+      Close;
+      SQL.Clear;
+      SQL.Add('UPDATE ITEMPEDIDO ');
+      SQL.Add('SET QUANTIDADE= :QUANTIDADE, VALOR=:VALOR, VALORTOTAL=:VALORTOTAL ');
+      SQL.Add('WHERE CODIGO= :CODIGO ');
+
+      Params.ParamByName('CODIGO').AsInteger     := APedido.CodigoItem;
+      Params.ParamByName('QUANTIDADE').AsInteger := APedido.Quantidade;
+      Params.ParamByName('VALOR').AsFloat        := APedido.ValorProduto;
+      Params.ParamByName('VALORTOTAL').AsFloat   := APedido.ValorTotal;
+
+      ExecSQL;
+      APedido.QryDml.Transaction.Commit;
+    end;
+  Except
+    APedido.QryDml.Transaction.RollBack;
+    Raise;
+  End;
+end;
+
+constructor TPedidoRepository.Create;
+begin
+//x
+end;
+
+destructor TPedidoRepository.Destroy;
+begin
+
+  inherited;
+end;
+
+procedure TPedidoRepository.Excluir(AId: Integer; APedido: TPedido);
+begin
+//x
+end;
+
+procedure TPedidoRepository.ExcluirItem(AId: Integer; APedido: TPedido);
+begin
+//x
+end;
+
+function TPedidoRepository.Listar(APedido: TPedido): Boolean;
+begin
+//x
+end;
+
+function TPedidoRepository.ListarItem(AIdPedido: Integer; APedido: TPedido): Boolean;
+begin
+//x
+end;
+
+end.
